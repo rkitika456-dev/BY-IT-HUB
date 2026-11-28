@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rakit — studio web serba bisa</title>
+<meta name="description" content="Satu situs untuk usaha, portofolio, toko, atau komunitas: layanan, karya, harga, FAQ, dan kontak dalam halaman yang ringan dan cepat.">
+<meta name="theme-color" content="#eef1f6">
+<meta name="theme-color" content="#0b1325" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Rakit — studio web serba bisa">
+<meta property="og:description" content="Situs ringan, cepat, dan rapi untuk usaha, portofolio, toko, atau komunitas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Rakit","description":"Studio web serba bisa untuk usaha, portofolio, toko, dan komunitas."}</script>
+<script>
+(function(){var d=document,r=d.documentElement;try{var t=localStorage.getItem('t'),h=localStorage.getItem('h');if(t)r.dataset.theme=t;if(h)r.style.setProperty('--h',h)}catch(e){}
+var c=navigator.connection;if(!(c&&c.saveData)){var l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap';d.head.appendChild(l)}})();
+</script>
+<style>
+:root{--h:222;--bg:#eef1f6;--sf:#fff;--tx:#0f1d36;--mu:#54627c;--bd:#d5dbe6;--ac:hsl(var(--h) 85% 39%);--at:var(--ac);--hd:color-mix(in srgb,var(--bg) 85%,transparent);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1325;--sf:#121c33;--tx:#e7ecf6;--mu:#9aa8c4;--bd:#25314d;--at:hsl(var(--h) 90% 72%);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1325;--sf:#121c33;--tx:#e7ecf6;--mu:#9aa8c4;--bd:#25314d;--at:hsl(var(--h) 90% 72%);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[hidden]{display:none!important}
+h1,h2,h3,.logo,.rp,.em{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(2rem,5.5vw,3.5rem)}
+h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.015em;font-weight:800}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--at);outline-offset:3px}
+.w{width:min(72rem,calc(100% - 2.5rem));margin-inline:auto}
+section{padding:clamp(4rem,10vw,7.5rem) 0}
+section+section{content-visibility:auto;contain-intrinsic-size:auto 640px}
+.mu{color:var(--mu)}
+.sk{position:absolute;left:-999px}.sk:focus{left:1rem;top:1rem;z-index:99;background:var(--ac);color:#fff;padding:.6rem 1rem;border-radius:.6rem}
+/* header */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;gap:.75rem;height:4.25rem}
+.logo{margin-right:auto;font-weight:800;font-size:1.55rem;line-height:1;letter-spacing:-.04em;text-decoration:none}
+.logo::after{content:"";display:inline-block;width:.45rem;height:.45rem;margin-left:.15rem;border-radius:50%;background:var(--ac)}
+.nav{display:flex;gap:.15rem}
+.nav a{padding:.5rem .85rem;border-radius:99px;text-decoration:none;color:var(--mu);font-size:.95rem;font-weight:500}
+.nav a:hover,.nav a.on{color:var(--tx);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.ic{width:2.5rem;height:2.5rem;padding:0;border:1.5px solid var(--bd);border-radius:50%;background:none;color:inherit;font-size:1.1rem;cursor:pointer}
+.mn{display:none}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.4rem;border-radius:99px;border:1.5px solid var(--tx);background:transparent;color:var(--tx);font-family:inherit;font-size:.95rem;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.b:hover{background:var(--tx);color:var(--bg)}
+.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.p:hover{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+@media(max-width:860px){.mn{display:inline-grid;place-items:center}.sm{display:none}.nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;padding:.75rem 1.25rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--bd)}.nav.open{display:flex}.nav a{padding:.8rem .5rem;font-size:1.05rem}}
+/* hero */
+.hero{padding-top:clamp(3.5rem,9vw,7rem)}
+.hg{display:grid;gap:3rem;align-items:center}
+@media(min-width:900px){.hg{grid-template-columns:1.3fr .7fr}}
+h1{font-size:clamp(2.6rem,8.4vw,5.75rem);line-height:.94;letter-spacing:-.04em}
+h1 span:first-child{display:block}
+.v{display:inline-block;background:linear-gradient(transparent 64%,color-mix(in srgb,var(--ac) 38%,transparent) 0)}
+.a{animation:up .7s both cubic-bezier(.2,.8,.2,1)}
+.v.a{animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(.35em)}}
+.lead{margin-top:1.75rem;max-width:37rem;font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--mu)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.rlt{margin-top:3.5rem;font-size:.95rem}
+.rl,.fl{display:flex;flex-wrap:wrap;gap:.55rem}
+.rl{margin-top:.75rem}
+.rl button,.fl button{padding:.65rem 1.1rem;border:1.5px solid var(--bd);border-radius:99px;background:var(--sf);color:var(--tx);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rl button:hover,.fl button:hover{border-color:var(--ac)}
+.rl button[aria-pressed="true"],.fl button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+/* layanan */
+.sv{list-style:none;margin:3rem 0 0;padding:0;border-top:1.5px solid var(--tx)}
+.sv li{display:grid;gap:.4rem 2rem;padding:1.5rem .25rem;border-bottom:1px solid var(--bd);transition:padding .25s,background .25s}
+.sv li:hover{padding-left:1rem;background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.sv p{color:var(--mu)}
+@media(min-width:760px){.sv li{grid-template-columns:1fr 1.2fr;align-items:baseline}}
+/* karya */
+.fl{margin:2rem 0}
+.pg{display:grid;gap:2rem 1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.sg{display:grid;place-items:center;padding:1.75rem 1rem;border-radius:1.25rem;background:color-mix(in srgb,hsl(var(--c) 70% 50%) 16%,var(--sf))}
+.ph{display:block;position:relative;width:min(100%,11.5rem);aspect-ratio:9/18.5;border:.45rem solid #0b1220;border-radius:2.1rem;background:hsl(var(--c) 45% 97%);overflow:hidden;box-shadow:0 24px 36px -22px #0009;transition:transform .25s}
+.ph::before{content:"";position:absolute;top:.25rem;left:50%;z-index:1;width:30%;height:.5rem;margin-left:-15%;border-radius:9px;background:#0b1220}
+.ph:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.ph svg{display:block;width:100%;height:100%}
+.hp{--c:var(--h);width:min(100%,15rem);justify-self:center;transform:rotate(3deg)}
+.a1{fill:hsl(var(--c) 80% 44%)}.a2{fill:hsl(var(--c) 75% 90%)}.a3{fill:hsl(var(--c) 20% 80%)}.a4{fill:#fff}
+.pj h3{margin-top:1.1rem}
+.stores,.rw,.sr{display:flex;flex-wrap:wrap;gap:.5rem}
+.stores{margin-top:1rem}
+.st{flex-direction:column;align-items:flex-start;gap:.15rem;padding:.55rem 1rem;border-radius:.8rem;border-color:var(--tx);background:var(--tx);color:var(--bg);line-height:1.1}
+.st small{font-size:.65rem;font-weight:500;opacity:.8}
+.st:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.rw{gap:.75rem}.sr{gap:.9rem}
+.ln{padding:0;border:0;background:none;color:var(--at);font:inherit;text-decoration:underline;cursor:pointer}
+.ic:disabled{opacity:.35;cursor:default}
+.dt{display:inline-flex;gap:.55rem;align-items:center;margin-top:1rem;padding:.4rem .9rem;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,transparent);font-size:.95rem;font-weight:600}
+.dt i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ac)}
+.sh2{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between}
+.ar{display:flex;gap:.5rem}
+.sl{display:flex;gap:1rem;margin:2rem -1.25rem 0;padding:0 1.25rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1.25rem;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.sl::-webkit-scrollbar{display:none}
+.sl.dr{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.sl>*{flex:0 0 min(84%,24rem);scroll-snap-align:start}
+@supports(animation-timeline:view()){.sl>*{animation:fx linear both;animation-timeline:view(inline);animation-range:entry 0% cover 50%}}
+@keyframes fx{from{opacity:.45;transform:scale(.93)}}
+.sc{display:flex;flex-direction:column;gap:.6rem;padding:1.5rem;border:1.5px solid var(--bd);border-radius:1.25rem;background:var(--sf)}
+.sc.hi{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--sf))}
+.sc small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--mu);font-weight:600}
+.sc .tg{margin:0}
+.dots{display:flex;gap:.4rem;justify-content:center}
+.dots button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:99px;background:var(--bd);cursor:pointer;transition:width .2s,background .2s}
+.dots button[aria-current="true"]{width:1.6rem;background:var(--ac)}
+.ap{display:flex;gap:.8rem;align-items:center;margin-top:1.1rem}
+.ap h3{margin:0;font-size:1.2rem}
+.ap h3 a{color:inherit;text-decoration:none}
+.ap h3 a:hover,.dv:hover{text-decoration:underline}
+.ai{display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:.9rem;background:linear-gradient(135deg,hsl(var(--c) 85% 58%),hsl(calc(var(--c) + 40) 80% 38%));color:#fff;font:800 1.4rem/1 "Bricolage Grotesque",system-ui,sans-serif}
+.dv{display:block;color:var(--at);font-size:.92rem;font-weight:600}
+p .dv{display:inline}
+.fb{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:.6rem}
+.fa{position:relative;display:grid;place-items:center;width:3.4rem;height:3.4rem;border:0;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -10px #0008;transition:transform .2s}
+.fa:hover{transform:scale(1.07)}
+.fa.wa{background:#128c4a}
+.bg{position:absolute;top:-.2rem;right:-.2rem;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:99px;background:#e11d48;font-size:.72rem;line-height:1.25rem;text-align:center}
+.cw{position:fixed;right:1rem;bottom:calc(8.5rem + env(safe-area-inset-bottom,0px));z-index:31;display:flex;flex-direction:column;width:min(23rem,calc(100% - 2rem));max-height:min(34rem,calc(100dvh - 11rem - env(safe-area-inset-bottom,0px)));border:1.5px solid var(--bd);border-radius:1.25rem;background:var(--sf);box-shadow:0 30px 60px -24px #000a;overflow:hidden;animation:up .3s both cubic-bezier(.2,.8,.2,1)}
+.ch{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.9rem 1rem;background:var(--ac);color:#fff}
+.ch small{display:block;font-size:.78rem;opacity:.85}
+.ch .ic{flex:none;width:2.1rem;height:2.1rem;border-color:#fff6;color:#fff}
+.cm{display:flex;flex-direction:column;gap:.5rem;flex:1;min-height:9rem;padding:1rem;overflow-y:auto;overscroll-behavior:contain}
+.m{max-width:85%;padding:.55rem .85rem;border-radius:1rem;font-size:.95rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.m small{display:block;margin-top:.2rem;font-size:.7rem;opacity:.7}
+.m.u{align-self:flex-end;border-bottom-right-radius:.3rem;background:var(--ac);color:#fff}
+.m.b{align-self:flex-start;border-bottom-left-radius:.3rem;background:color-mix(in srgb,var(--tx) 8%,var(--sf))}
+.dd{align-self:center;padding:.15rem .7rem;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--mu);font-size:.75rem}
+.ty{display:flex;gap:.25rem}
+.ty i{width:.4rem;height:.4rem;border-radius:50%;background:var(--mu);animation:bn 1s infinite}
+.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes bn{50%{transform:translateY(-.25rem)}}
+.cq{display:flex;gap:.4rem;padding:.25rem 1rem .5rem;overflow-x:auto;scrollbar-width:none}
+.cq button{flex:none;padding:.4rem .8rem;border:1.5px solid var(--bd);border-radius:99px;background:var(--sf);color:var(--tx);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.cq button:hover{border-color:var(--ac)}
+.ca{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0 1rem .6rem;font-size:.82rem}
+.cf{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--bd)}
+.cf input{flex:1;width:auto;min-width:0;padding:.65rem .9rem}
+.cf .b{padding:.65rem 1.1rem}
+@media(max-width:699px){.pg{display:flex;margin:0 -1.25rem;padding:0 1.25rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pg>.pj{flex:0 0 78%;scroll-snap-align:center}}
+.pj p{margin-top:.3rem;color:var(--mu);font-size:.97rem}
+.tg{margin-right:.4rem;color:var(--at);font-weight:700}
+/* harga */
+.pl{display:grid;gap:1.25rem;margin-top:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.pk{display:flex;flex-direction:column;gap:1rem;padding:2rem;border:1.5px solid var(--bd);border-radius:1.25rem;background:var(--sf)}
+.pk small{color:var(--mu);font-size:.9rem}
+.rp{font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-.03em}
+.pk ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.pk li{position:relative;padding-left:1.4rem}
+.pk li::before{content:"";position:absolute;left:0;top:.6em;width:.55rem;height:.55rem;border-radius:50%;background:var(--ac)}
+.pk .b{margin-top:auto}
+.hot{background:var(--ac);border-color:var(--ac);color:#fff}
+.hot small{color:#ffffffd9}.hot li::before{background:#fff}
+.hot .b{border-color:#fff;color:#fff}.hot .b:hover{background:#fff;color:var(--ac)}
+/* faq */
+.fq{max-width:48rem;margin-top:2.5rem;border-top:1.5px solid var(--tx)}
+details{padding:1.2rem 0;border-bottom:1px solid var(--bd)}
+summary{display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:1.1rem;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--at);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.7rem;max-width:42rem;color:var(--mu)}
+/* kontak */
+.ct{display:grid;gap:3rem}
+@media(min-width:860px){.ct{grid-template-columns:1fr 1fr;align-items:start}}
+.em{display:inline-block;margin:1.5rem 0 1rem;font-weight:800;font-size:clamp(1.6rem,4.4vw,2.6rem);line-height:1.1;letter-spacing:-.03em;color:var(--at);text-underline-offset:.2em;overflow-wrap:anywhere}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.95rem}
+input,select,textarea{width:100%;padding:.85rem 1rem;border:1.5px solid var(--bd);border-radius:.9rem;background:var(--sf);color:var(--tx);font:inherit;font-weight:400}
+textarea{min-height:7.5rem;resize:vertical}
+#st{min-height:1.5rem;color:var(--at);font-weight:600}
+footer{padding:2rem 0 2.5rem;border-top:1.5px solid var(--tx);color:var(--mu);font-size:.95rem}
+.ft{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+.ft a{color:var(--at)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="sk" href="#utama">Lompat ke konten</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="r"><rect class="a2" width="84" height="24" rx="7"/><circle class="a1" cx="14" cy="12" r="7"/><rect class="a3" x="28" y="6" width="38" height="5" rx="2.5"/><rect class="a3" x="28" y="15" width="22" height="4" rx="2"/></g><g id="t"><rect class="a2" width="40" height="46" rx="8"/><rect class="a1" x="6" y="6" width="28" height="22" rx="6"/><rect class="a3" x="6" y="34" width="22" height="4" rx="2"/></g></defs></svg>
+<header class="hd"><div class="w bar">
+<a class="logo" href="#beranda" aria-label="Rakit, ke beranda">Rakit</a>
+<nav class="nav" id="nav" aria-label="Navigasi utama"><a href="#siaran">Siaran</a><a href="#layanan">Layanan</a><a href="#karya">Aplikasi</a><a href="#harga">Harga</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+<button class="ic" id="th" type="button" aria-label="Ganti tema">◐</button>
+<a class="b p sm" href="#kontak">Mulai proyek</a>
+<button class="ic mn" id="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+
+<main id="utama">
+<section id="beranda" class="hero"><div class="w hg"><div>
+<h1><span class="a">Satu situs untuk</span> <span class="v a" id="rv">usahamu.</span></h1>
+<p class="lead a" id="rs" aria-live="polite">Profil, layanan, harga, dan kontak dalam satu halaman yang cepat dibuka di ponsel mana pun.</p>
+<div class="cta"><a class="b p" href="#kontak" id="rc">Konsultasi gratis</a><a class="b" href="#karya">Lihat aplikasi</a></div>
+<p class="mu rlt" id="rlb">Lihat Rakit sebagai situs untuk:</p>
+<div class="rl" role="group" aria-labelledby="rlb"><button type="button" aria-pressed="true">Usaha</button><button type="button" aria-pressed="false">Portofolio</button><button type="button" aria-pressed="false">Toko</button><button type="button" aria-pressed="false">Komunitas</button></div></div>
+<a class="ph hp" href="https://play.google.com/store/apps/details?id=id.rakit.kopisenja" target="_blank" rel="noopener noreferrer" aria-label="Unduh aplikasi Kopi Senja"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="60"/><circle class="a4" cx="20" cy="34" r="8"/><rect class="a4" x="34" y="28" width="40" height="5" rx="2.5"/><rect class="a2" x="34" y="38" width="26" height="4" rx="2"/><rect class="a2" x="8" y="48" width="84" height="40" rx="10"/><rect class="a1" x="16" y="58" width="30" height="6" rx="3"/><rect class="a3" x="16" y="70" width="52" height="5" rx="2.5"/><use href="#r" transform="translate(8 100)"/><use href="#r" transform="translate(8 130)"/><use href="#r" transform="translate(8 160)"/></svg></a>
+</div></section>
+
+<section id="siaran"><div class="w cr">
+<div class="sh2"><div><h2>Siaran penting</h2><p class="dt" id="tg"><i></i><span>Hari ini</span></p></div><div class="ar"><button class="ic" type="button" aria-label="Sebelumnya">‹</button><button class="ic" type="button" aria-label="Berikutnya">›</button></div></div>
+<div class="sl" tabindex="0" role="region" aria-label="Siaran penting, geser untuk melihat lainnya">
+<article class="sc hi"><small><b class="tg">Penting</b><time datetime="2026-11-27">27 November 2026</time></small><h3>Pemeliharaan server 1 Desember</h3><p class="mu">Layanan melambat singkat pada pukul 01.00 sampai 03.00 WIB. Data dan pesanmu tetap aman.</p></article>
+<article class="sc"><small><b class="tg">Rilis</b><time datetime="2026-11-24">24 November 2026</time></small><h3>Kopi Senja 2.0 tersedia</h3><p class="mu">Pemesanan terjadwal dan mode gelap kini ada di Android dan iOS. Perbarui lewat toko aplikasi.</p></article>
+<article class="sc"><small><b class="tg">Promo</b><time datetime="2026-11-20">20 November 2026</time></small><h3>Diskon paket Tumbuh</h3><p class="mu">Potongan 20 persen untuk proyek yang dimulai sebelum 15 Desember 2026.</p></article>
+<article class="sc"><small><b class="tg">Info</b><time datetime="2026-11-18">18 November 2026</time></small><h3>Libur akhir tahun</h3><p class="mu">Tim libur 24 Desember sampai 1 Januari. Pesan yang masuk dibalas setelahnya.</p></article>
+<article class="sc"><small><b class="tg">Waspada</b><time datetime="2026-11-12">12 November 2026</time></small><h3>Penipuan atas nama Rakit</h3><p class="mu">Kami hanya menghubungi lewat halo@rakit.id. Abaikan permintaan transfer dari nomor lain.</p></article>
+</div>
+<div class="dots"></div>
+</div></section>
+
+<section id="layanan"><div class="w">
+<h2>Dari halaman pertama sampai perawatan.</h2>
+<ul class="sv">
+<li><h3>Website dan landing page</h3><p>Halaman cepat, rapi di semua layar, dan siap ditemukan lewat mesin pencari.</p></li>
+<li><h3>Identitas merek</h3><p>Logo, warna, dan panduan visual yang konsisten dari kartu nama sampai kemasan.</p></li>
+<li><h3>Toko online</h3><p>Katalog, keranjang, dan pemesanan lewat WhatsApp atau pembayaran digital.</p></li>
+<li><h3>Aplikasi web</h3><p>Dasbor, formulir, dan alat internal yang mengikuti alur kerja timmu.</p></li>
+<li><h3>Performa dan SEO</h3><p>Audit kecepatan, struktur konten, dan perbaikan teknis yang bisa diukur.</p></li>
+<li><h3>Perawatan dan dukungan</h3><p>Pembaruan konten, pemantauan, dan bantuan cepat saat ada masalah.</p></li>
+</ul>
+</div></section>
+
+<section id="karya"><div class="w">
+<h2>Aplikasi buatan kami</h2>
+<p class="lead">Ketuk gambar aplikasi untuk langsung menuju toko aplikasi, atau ketuk nama pengembang <a class="dv" id="dv0" href="https://play.google.com/store/apps/developer?id=webrakit" target="_blank" rel="noopener noreferrer">webrakit</a> untuk melihat semuanya.</p>
+<div class="fl" role="group" aria-label="Filter karya"><button type="button" data-k="all" aria-pressed="true">Semua</button><button type="button" data-k="belanja" aria-pressed="false">Belanja</button><button type="button" data-k="bisnis" aria-pressed="false">Bisnis</button><button type="button" data-k="kesehatan" aria-pressed="false">Kesehatan</button><button type="button" data-k="keuangan" aria-pressed="false">Keuangan</button><button type="button" data-k="komunitas" aria-pressed="false">Komunitas</button></div>
+<div class="pg">
+<article class="pj" data-k="belanja" style="--c:28"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.kopisenja" target="_blank" rel="noopener noreferrer" aria-label="Unduh Kopi Senja"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="40"/><rect class="a4" x="10" y="20" width="46" height="6" rx="3"/><use href="#r" transform="translate(8 50)"/><use href="#r" transform="translate(8 80)"/><use href="#r" transform="translate(8 110)"/><use href="#r" transform="translate(8 140)"/><rect class="a1" x="8" y="172" width="84" height="12" rx="6"/></svg></a></div><h3>Kopi Senja</h3><p><b class="tg">Belanja</b>Pesan kopi dan ambil di gerai terdekat.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.kopisenja" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/kopi-senja/id6000000001" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+<article class="pj" data-k="komunitas" style="--c:330"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.sapa" target="_blank" rel="noopener noreferrer" aria-label="Unduh Sapa"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="40"/><rect class="a4" x="10" y="20" width="30" height="6" rx="3"/><rect class="a2" x="8" y="50" width="56" height="22" rx="10"/><rect class="a1" x="36" y="80" width="56" height="22" rx="10"/><rect class="a2" x="8" y="110" width="44" height="22" rx="10"/><rect class="a1" x="44" y="140" width="48" height="22" rx="10"/><rect class="a3" x="8" y="172" width="84" height="12" rx="6"/></svg></a></div><h3>Sapa</h3><p><b class="tg">Komunitas</b>Obrolan grup dan kabar kegiatan anggota.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.sapa" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/sapa/id6000000002" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+<article class="pj" data-k="bisnis" style="--c:205"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.lacak" target="_blank" rel="noopener noreferrer" aria-label="Unduh Lacak"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="40"/><rect class="a4" x="10" y="20" width="30" height="6" rx="3"/><rect class="a2" x="8" y="50" width="84" height="60" rx="8"/><rect class="a1" x="16" y="84" width="9" height="18" rx="3"/><rect class="a1" x="31" y="72" width="9" height="30" rx="3"/><rect class="a1" x="46" y="78" width="9" height="24" rx="3"/><rect class="a1" x="61" y="62" width="9" height="40" rx="3"/><rect class="a1" x="76" y="70" width="9" height="32" rx="3"/><use href="#r" transform="translate(8 120)"/><use href="#r" transform="translate(8 150)"/></svg></a></div><h3>Lacak</h3><p><b class="tg">Bisnis</b>Dasbor logistik dengan status pengiriman langsung.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.lacak" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/lacak/id6000000003" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+<article class="pj" data-k="belanja" style="--c:45"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.tenunnusa" target="_blank" rel="noopener noreferrer" aria-label="Unduh Tenun Nusa"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="40"/><rect class="a4" x="10" y="20" width="40" height="6" rx="3"/><use href="#t" transform="translate(8 50)"/><use href="#t" transform="translate(52 50)"/><use href="#t" transform="translate(8 104)"/><use href="#t" transform="translate(52 104)"/><rect class="a1" x="8" y="164" width="84" height="14" rx="7"/></svg></a></div><h3>Tenun Nusa</h3><p><b class="tg">Belanja</b>Katalog kain tradisional untuk pengrajin UMKM.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.tenunnusa" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/tenun-nusa/id6000000004" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+<article class="pj" data-k="kesehatan" style="--c:150"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.detak" target="_blank" rel="noopener noreferrer" aria-label="Unduh Detak"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" width="100" height="40"/><rect class="a4" x="10" y="20" width="30" height="6" rx="3"/><circle class="a2" cx="50" cy="84" r="30"/><circle class="a4" cx="50" cy="84" r="20"/><circle class="a1" cx="50" cy="84" r="8"/><use href="#r" transform="translate(8 126)"/><use href="#r" transform="translate(8 156)"/></svg></a></div><h3>Detak</h3><p><b class="tg">Kesehatan</b>Pelacak kebiasaan harian dengan grafik mingguan.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.detak" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/detak/id6000000005" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+<article class="pj" data-k="keuangan" style="--c:222"><div class="sg"><a class="ph" href="https://play.google.com/store/apps/details?id=id.rakit.dompetku" target="_blank" rel="noopener noreferrer" aria-label="Unduh Dompetku"><svg viewBox="0 0 100 190" aria-hidden="true"><rect class="a1" x="8" y="16" width="84" height="54" rx="10"/><rect class="a4" x="18" y="28" width="34" height="5" rx="2.5"/><rect class="a4" x="18" y="42" width="54" height="10" rx="5"/><use href="#r" transform="translate(8 84)"/><use href="#r" transform="translate(8 114)"/><use href="#r" transform="translate(8 144)"/></svg></a></div><h3>Dompetku</h3><p><b class="tg">Keuangan</b>Catat pemasukan dan pengeluaran tanpa ribet.</p><div class="stores"><a class="b st" href="https://play.google.com/store/apps/details?id=id.rakit.dompetku" target="_blank" rel="noopener noreferrer"><small>Dapatkan di</small>Google Play</a><a class="b st" href="https://apps.apple.com/id/app/dompetku/id6000000006" target="_blank" rel="noopener noreferrer"><small>Unduh di</small>App Store</a></div></article>
+</div>
+</div></section>
+
+<section id="harga"><div class="w">
+<h2>Harga jelas, tanpa biaya tersembunyi.</h2>
+<div class="pl">
+<article class="pk"><h3>Dasar</h3><p class="rp">Rp1,5 jt</p><small>Sekali bayar</small><ul><li>1 halaman responsif</li><li>SEO dasar dan formulir kontak</li><li>Satu putaran revisi</li></ul><a class="b" href="#kontak">Pilih Dasar</a></article>
+<article class="pk hot"><h3>Tumbuh</h3><p class="rp">Rp4,5 jt</p><small>Paling banyak dipilih</small><ul><li>Hingga 6 halaman</li><li>Filter portofolio dan blog</li><li>Analitik ringan tanpa cookie</li><li>Revisi tanpa batas selama 30 hari</li></ul><a class="b" href="#kontak">Pilih Tumbuh</a></article>
+<article class="pk"><h3>Skala</h3><p class="rp">Rp12 jt+</p><small>Disesuaikan kebutuhan</small><ul><li>Halaman dan fitur kustom</li><li>Integrasi pembayaran</li><li>Optimasi performa lanjutan</li><li>Dukungan prioritas</li></ul><a class="b" href="#kontak">Diskusikan Skala</a></article>
+</div>
+</div></section>
+
+<section id="faq"><div class="w">
+<h2>Pertanyaan yang sering muncul</h2>
+<div class="fq">
+<details><summary>Berapa lama pengerjaannya?</summary><p>Situs satu halaman biasanya selesai dalam 5 sampai 7 hari kerja setelah materi lengkap. Proyek yang lebih besar kami jadwalkan bersama.</p></details>
+<details><summary>Bisakah saya mengubah isinya sendiri?</summary><p>Bisa. Kamu menerima berkas yang mudah diedit beserta panduan singkat, atau kami yang mengurus pembaruannya.</p></details>
+<details><summary>Seberapa cepat situsnya?</summary><p>Kami membangun tanpa library berat, jadi ukuran halaman kecil dan tetap lancar di jaringan seluler.</p></details>
+<details><summary>Bagaimana dengan domain dan hosting?</summary><p>Kami bantu memilih dan menyiapkannya. Biaya domain dan hosting dibayarkan langsung ke penyedia.</p></details>
+</div>
+</div></section>
+
+<section id="kontak"><div class="w ct">
+<div>
+<h2>Ceritakan kebutuhanmu.</h2>
+<a class="em" href="mailto:halo@rakit.id">halo@rakit.id</a>
+<p class="mu">Balasan dalam satu hari kerja, Senin sampai Jumat pukul 09.00 sampai 17.00 WIB. Kami bekerja jarak jauh untuk seluruh Indonesia.</p>
+</div>
+<form id="fm">
+<label>Nama<input name="n" autocomplete="name" required></label>
+<label>Email<input name="e" type="email" autocomplete="email" required></label>
+<label>Situs untuk<select name="k" id="kb"><option>Usaha</option><option>Portofolio</option><option>Toko online</option><option>Komunitas</option><option>Lainnya</option></select></label>
+<label>Pesan<textarea name="p" required></textarea></label>
+<div class="rw"><button class="b p" type="submit">Kirim ke Termux</button><button class="b" type="button" id="wa">WhatsApp</button><button class="b" type="button" id="ml">Email</button></div>
+<p id="st" role="status"></p>
+</form>
+</div></section>
+</main>
+
+<div class="fb"><a class="fa wa" href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" aria-label="Chat lewat WhatsApp">WA</a><button class="fa" id="cbtn" type="button" aria-label="Buka chat web" aria-expanded="false" aria-controls="cw"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><b class="bg" id="bg" hidden></b></button></div>
+<div class="cw" id="cw" role="dialog" aria-label="Chat Rakit" hidden>
+<div class="ch"><div><b>Chat Rakit</b><small>Balasan otomatis. Riwayat tersimpan di perangkat ini.</small></div><button class="ic" id="cx" type="button" aria-label="Tutup chat">×</button></div>
+<div class="cm" id="cm" role="log" aria-live="polite"></div>
+<div class="cq"><button type="button">Lihat harga</button><button type="button">Daftar aplikasi</button><button type="button">Siaran terbaru</button><button type="button">Tanggal hari ini</button></div>
+<div class="ca"><button type="button" class="ln" id="cwa">Teruskan ke WhatsApp</button><button type="button" class="ln" id="ctx">Kirim ke Termux</button><button type="button" class="ln" id="cdel">Hapus riwayat</button></div>
+<form class="cf" id="cf"><input id="ci" maxlength="500" autocomplete="off" aria-label="Tulis pesan" placeholder="Tulis pesan"><button class="b p" type="submit">Kirim</button></form>
+</div>
+<footer><div class="w ft"><p>© 2026 Rakit. Dirakit dengan tangan, dimuat dengan cepat.</p><p class="sr">Bagikan: <a id="wa2" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a><button type="button" id="cp" class="ln">Salin tautan</button><button type="button" id="sh" class="ln" hidden>Lainnya</button></p><a href="#beranda">Kembali ke atas</a></div></footer>
+
+<script>
+(function(){
+var d=document,r=d.documentElement;
+function $(s){return d.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(d.querySelectorAll(s))}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var R=[
+{h:222,v:'usahamu.',s:'Profil, layanan, harga, dan kontak dalam satu halaman yang cepat dibuka di ponsel mana pun.',c:'Konsultasi gratis',k:'Usaha'},
+{h:330,v:'karyamu.',s:'Tampilkan proyek terbaik dengan filter yang rapi, dan tombol hubungi yang selalu mudah dijangkau.',c:'Pamerkan karyaku',k:'Portofolio'},
+{h:24,v:'tokomu.',s:'Katalog produk, daftar harga, dan pemesanan lewat WhatsApp atau email tanpa proses berbelit.',c:'Buka tokoku',k:'Toko online'},
+{h:270,v:'komunitasmu.',s:'Jadwal kegiatan, kabar terbaru, dan formulir gabung yang mudah dibaca semua anggota.',c:'Ajak anggotaku',k:'Komunitas'}];
+var RB=$$('.rl button');
+function role(i,save){
+ var x=R[i];r.style.setProperty('--h',x.h);
+ $('#rv').textContent=x.v;$('#rs').textContent=x.s;$('#rc').textContent=x.c;$('#kb').value=x.k;
+ RB.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+ if(save){['#rv','#rs'].forEach(function(q){var e=$(q);e.classList.remove('a');void e.offsetWidth;e.classList.add('a')});sv('h',x.h);sv('i',i)}
+}
+RB.forEach(function(b,i){b.onclick=function(){role(i,1)}});
+try{var si=localStorage.getItem('i');if(si!==null&&R[si])role(+si,0)}catch(e){}
+
+var T=['','light','dark'],TL=['otomatis','terang','gelap'],TI=['◐','☀','☾'];
+function th(t){var n=T.indexOf(t);if(t)r.dataset.theme=t;else r.removeAttribute('data-theme');
+ $('#th').textContent=TI[n];$('#th').setAttribute('aria-label','Tema '+TL[n]+', ketuk untuk ganti')}
+$('#th').onclick=function(){var t=T[(T.indexOf(r.dataset.theme||'')+1)%3];th(t);sv('t',t)};
+th(r.dataset.theme||'');
+
+var mn=$('#mn'),nv=$('#nav');
+mn.onclick=function(){mn.setAttribute('aria-expanded',nv.classList.toggle('open'))};
+nv.onclick=function(e){if(e.target.closest('a')){nv.classList.remove('open');mn.setAttribute('aria-expanded',false)}};
+
+var FB=$$('.fl button');
+FB.forEach(function(b){b.onclick=function(){
+ FB.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ $$('.pj').forEach(function(c){c.hidden=b.dataset.k!=='all'&&c.dataset.k!==b.dataset.k})}});
+
+if(window.IntersectionObserver){
+ var L=$$('.nav a'),o=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.hash==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+ $$('main section[id]').forEach(function(s){o.observe(s)});
+}
+
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+if(ios){$$('.pj').forEach(function(c){c.querySelector('.ph').href=c.querySelectorAll('.st')[1].href});$('.hp').href=$('.pj .st:last-child').href}
+var ld=d.createElement('script');ld.type='application/ld+json';
+ld.text=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:$$('.pj').map(function(c,i){return{'@type':'ListItem',position:i+1,item:{'@type':'SoftwareApplication',name:c.querySelector('h3').textContent,applicationCategory:'MobileApplication',author:{'@type':'Organization',name:'webrakit'},operatingSystem:'ANDROID, IOS',url:c.querySelector('.st').href}}})});
+d.head.appendChild(ld);
+function U(){return location.href.split('#')[0]}
+$('#wa2').href='https://wa.me/?text='+encodeURIComponent('Lihat aplikasi dari Rakit: '+U());
+$('#cp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(U()):Promise.reject()).then(function(){b.textContent='Tautan disalin'},function(){b.textContent='Salin dari bilah alamat'})};
+if(navigator.share){var sb=$('#sh');sb.hidden=false;sb.onclick=function(){navigator.share({title:d.title,url:U()}).catch(function(){})}}
+$('#wa').onclick=function(){var f=$('#fm');if(!f.reportValidity())return;var v=new FormData(f);window.open('https://wa.me/6281200000000?text='+encodeURIComponent('Halo Rakit, saya '+v.get('n')+' ('+v.get('e')+'). Saya butuh situs untuk '+v.get('k')+'. '+v.get('p')),'_blank','noopener')};
+var DF=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'}),DL=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}),RT=new Intl.RelativeTimeFormat('id',{numeric:'auto'});
+function tick(){$('#tg span').textContent=DF.format(new Date())}
+tick();setInterval(tick,30000);
+$$('time[datetime]').forEach(function(t){var x=new Date(t.getAttribute('datetime')+'T00:00:00'),n=Math.round((x-new Date().setHours(0,0,0,0))/864e5);t.textContent=DL.format(x)+', '+RT.format(n,'day')});
+$$('.sl').forEach(function(s){
+ var cs=[].slice.call(s.children),box=s.closest('.cr'),dots=box.querySelector('.dots'),ar=box.querySelectorAll('.ar button'),t,down=0,moved=0,sx=0,s0=0;
+ function step(){return cs[1]?cs[1].offsetLeft-cs[0].offsetLeft:1}
+ function idx(){return Math.round(s.scrollLeft/step())}
+ function go(i){s.scrollTo({left:Math.max(0,Math.min(cs.length-1,i))*step(),behavior:'smooth'})}
+ function upd(){var i=idx();[].forEach.call(dots.children,function(b,j){b.setAttribute('aria-current',j===i)});ar[0].disabled=i<1;ar[1].disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-2}
+ cs.forEach(function(c,i){var b=d.createElement('button');b.type='button';b.setAttribute('aria-label','Siaran '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+ ar[0].onclick=function(){go(idx()-1)};ar[1].onclick=function(){go(idx()+1)};
+ s.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(upd)},{passive:true});
+ s.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){down=1;moved=0;sx=e.clientX;s0=s.scrollLeft}});
+ s.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=1;s.classList.add('dr')}s.scrollLeft=s0-dx});
+ function up(){if(!down)return;down=0;s.classList.remove('dr');if(moved)go(idx())}
+ s.addEventListener('pointerup',up);s.addEventListener('pointerleave',up);upd();
+});
+var DEV=ios?'https://apps.apple.com/id/developer/webrakit/id6000000000':'https://play.google.com/store/apps/developer?id=webrakit';
+$('#dv0').href=DEV;
+$$('.pj').forEach(function(c){var h=c.querySelector('h3'),n=h.textContent,r=d.createElement('div'),i=d.createElement('span'),w=d.createElement('div'),l=d.createElement('a'),a=d.createElement('a');
+ r.className='ap';i.className='ai';i.setAttribute('aria-hidden','true');i.textContent=n.charAt(0);
+ l.href=c.querySelector('.ph').href;l.target='_blank';l.rel='noopener noreferrer';l.textContent=n;h.textContent='';h.appendChild(l);
+ a.className='dv';a.href=DEV;a.target='_blank';a.rel='noopener noreferrer';a.textContent='webrakit';
+ h.parentNode.insertBefore(r,h);w.appendChild(h);w.appendChild(a);r.appendChild(i);r.appendChild(w)});
+var CK='chat',H=[],un=0,cw=$('#cw'),cm=$('#cm'),ci=$('#ci'),bg=$('#bg'),TF=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'});
+try{H=JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){}
+function save(){try{localStorage.setItem(CK,JSON.stringify(H.slice(-80)))}catch(e){}}
+function dl(ts){var n=Math.round((new Date(ts).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);return n===0?'Hari ini':n===-1?'Kemarin':DL.format(ts)}
+function row(m,p){if(!p||dl(p.ts)!==dl(m.ts)){var s=d.createElement('div');s.className='dd';s.textContent=dl(m.ts);cm.appendChild(s)}var e=d.createElement('div'),t=d.createElement('small');e.className='m '+m.r;e.textContent=m.t;t.textContent=TF.format(m.ts);e.appendChild(t);cm.appendChild(e);cm.scrollTop=cm.scrollHeight}
+function add(k,t){var m={r:k,t:t,ts:Date.now()};row(m,H[H.length-1]);H.push(m);save()}
+function badge(){bg.hidden=!un;bg.textContent=un}
+function bot(q){q=q.toLowerCase();var c;
+ if(/harga|biaya|paket|tarif/.test(q))return 'Paket mulai Rp1,5 jt (Dasar), Rp4,5 jt (Tumbuh), dan Rp12 jt+ (Skala). Rinciannya ada di bagian Harga.';
+ if(/aplikasi|unduh|play|store/.test(q))return 'Ada 6 aplikasi dari webrakit. Ketuk gambar aplikasinya untuk langsung ke Play Store atau App Store.';
+ if(/siaran|info|penting|kabar/.test(q)){c=$('.sc');return 'Siaran terbaru: '+c.querySelector('h3').textContent+' ('+c.querySelector('time').textContent+').'}
+ if(/tanggal|hari|jam|waktu/.test(q))return 'Sekarang '+DF.format(new Date())+'.';
+ if(/kontak|hubungi|email|\bwa\b|whatsapp/.test(q))return 'Kamu bisa pakai formulir Kontak, WhatsApp, atau email halo@rakit.id.';
+ if(/halo|hai|selamat/.test(q))return 'Halo! Ada yang bisa kami bantu soal situs atau aplikasi?';
+ return 'Terima kasih, pesanmu sudah tercatat di percakapan ini. Mau dilanjutkan lewat WhatsApp supaya cepat dibalas?'}
+function say(t){t=t.trim();if(!t)return;add('u',t);var y=d.createElement('div');y.className='m b ty';y.innerHTML='<i></i><i></i><i></i>';cm.appendChild(y);cm.scrollTop=cm.scrollHeight;
+ setTimeout(function(){y.remove();add('b',bot(t));if(cw.hidden){un++;badge()}},700)}
+function tog(o){cw.hidden=!o;$('#cbtn').setAttribute('aria-expanded',o);if(o){un=0;badge();cm.scrollTop=cm.scrollHeight;ci.focus()}}
+function tr(){return H.map(function(m){return(m.r==='u'?'Saya: ':'Rakit: ')+m.t}).join('\n').slice(-1500)}
+H.forEach(function(m,i){row(m,H[i-1])});
+if(!H.length)setTimeout(function(){add('b','Halo! Aku asisten Rakit. Tanya soal harga, aplikasi, atau siaran terbaru ya.');if(cw.hidden){un=1;badge()}},4000);
+$('#cbtn').onclick=function(){tog(cw.hidden)};$('#cx').onclick=function(){tog(false)};
+$$('.cq button').forEach(function(b){b.onclick=function(){say(b.textContent)}});
+$('#cf').onsubmit=function(e){e.preventDefault();say(ci.value);ci.value=''};
+$('#cwa').onclick=function(){window.open('https://wa.me/6281200000000?text='+encodeURIComponent('Halo Rakit, lanjutan chat dari web:\n'+tr()),'_blank','noopener')};
+$('#ctx').onclick=function(){sendTermux({get:function(k){return({n:'Chat web',e:'-',k:'Chat',p:tr()})[k]}})};
+$('#cdel').onclick=function(){H=[];save();cm.textContent=''};
+// Ganti dengan alamat tunnel publik + /kirim bila ingin menerima dari pengunjung lain.
+var TERMUX='http://127.0.0.1:8765/kirim';
+function mk(){var f=$('#fm');return f.reportValidity()?new FormData(f):null}
+function sendTermux(f){var u=TERMUX+'?'+new URLSearchParams({n:f.get('n'),e:f.get('e'),k:f.get('k'),p:f.get('p')}).toString(),s=$('#st');window.open(u,'_blank','noopener');s.textContent='Pesan dikirim ke Termux. Tab tidak terbuka? ';var a=d.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Ketuk di sini';s.appendChild(a)}
+$('#fm').onsubmit=function(e){e.preventDefault();var f=mk();if(f)sendTermux(f)};
+$('#ml').onclick=function(e){
+ var f=mk();if(!f)return;
+ var u='mailto:halo@rakit.id?subject='+encodeURIComponent('Proyek '+f.get('k'))+'&body='+encodeURIComponent(f.get('p')+'\n\n'+f.get('n')+' ('+f.get('e')+')');
+ $('#st').textContent='Terima kasih, '+f.get('n')+'! Aplikasi email akan terbuka dengan pesan yang siap dikirim.';
+ try{location.href=u}catch(x){}
+};
+})();
+</script>
+</body>
+</html>
